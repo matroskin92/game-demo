@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+  overscroll-behavior: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ant-layout {
+  min-height: 100vh;
+}
+
+.factory-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.stat-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.product-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.mobile-tabs .ant-tabs-tab {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+@media (max-width: 768px) {
+  .mobile-tabs .ant-tabs-nav {
+    overflow-x: auto;
+  }
+}
+
+/* Десктопные стили */
+@media (min-width: 1024px) {
+  .mobile-tabs {
+    display: none !important;
+  }
+  
+  .stat-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+  
+  /* Улучшенная ширина контента на десктопе */
+  .desktop-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  
+  /* Сетка для карточек на десктопе */
+  .desktop-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .desktop-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  
+  .desktop-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  
+  /* Адаптивная автоматическая сетка */
+  .responsive-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr; /* По умолчанию 1 колонка (мобильная) */
+  }
+}
+
+/* Адаптивная сетка - breakpoints */
+@media (min-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшетах */
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки на средних десктопах */
+  }
+}
+
+@media (min-width: 1600px) {
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки на больших экранах */
+  }
+}
+
+/* Адаптивная типографика */
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px;
+  }
+  
+  h1, .ant-typography h1 {
+    font-size: 32px !important;
+  }
+  
+  h2, .ant-typography h2 {
+    font-size: 28px !important;
+  }
+  
+  h3, .ant-typography h3 {
+    font-size: 24px !important;
+  }
+  
+  h4, .ant-typography h4 {
+    font-size: 20px !important;
+  }
+  
+  h5, .ant-typography h5 {
+    font-size: 18px !important;
+  }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Улучшенные scrollbar для десктопа */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
